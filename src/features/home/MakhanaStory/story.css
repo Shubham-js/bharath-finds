@@ -1,0 +1,917 @@
+/* ==========================================================================
+   The makhana story — ambient animation for the illustrated hero stage.
+   Pivoted motions use the SVG default (transform-box: view-box, origin 0 0):
+   each animated group is drawn around its own pivot at the local origin.
+   ========================================================================== */
+
+.ms-stage[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+
+/* Groups out of view (see Cull.tsx) leave the render. Their loops are removed too: in Chrome, display: none
+   on an SVG group leaves its children's CSS animations running. They restart, unseen, when the group returns. */
+.ms-stage [data-culled] {
+  display: none;
+}
+.ms-stage [data-culled] * {
+  animation: none !important;
+}
+
+.ms-pivot {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+/* Animate around the element's own bottom centre (e.g. a hull rocking on the water) */
+.ms-self-base {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* ---- Living things -------------------------------------------------------- */
+
+@keyframes ms-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.ms-sway {
+  animation: ms-sway 5.5s ease-in-out infinite;
+}
+.ms-sway-slow {
+  animation: ms-sway 8s ease-in-out infinite;
+}
+
+@keyframes ms-breathe {
+  0%,
+  100% {
+    transform: scale(0.94);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+.ms-breathe {
+  animation: ms-breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes ms-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.6deg);
+  }
+  50% {
+    transform: translateY(2.5px) rotate(1.6deg);
+  }
+}
+.ms-bob {
+  animation: ms-bob 3.8s ease-in-out infinite;
+}
+
+@keyframes ms-lean {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.ms-lean {
+  animation: ms-lean 3.2s ease-in-out infinite;
+}
+
+@keyframes ms-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(9px, -5px);
+  }
+}
+.ms-drift {
+  animation: ms-drift 6s ease-in-out infinite;
+}
+
+@keyframes ms-kick {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+.ms-kick {
+  animation: ms-kick 0.9s ease-in-out infinite;
+}
+.ms-kick-alt {
+  animation-delay: -0.45s;
+}
+
+@keyframes ms-swim {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(840px);
+  }
+}
+.ms-swim {
+  animation: ms-swim 26s linear infinite;
+}
+
+/* ---- Water, air, heat ---------------------------------------------------- */
+
+@keyframes ms-rise {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+.ms-bubble {
+  animation: ms-rise 4.6s ease-in infinite;
+}
+
+@keyframes ms-ripple {
+  0%,
+  100% {
+    transform: translateX(-6px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 0.7;
+  }
+}
+.ms-ripple {
+  animation: ms-ripple 4.2s ease-in-out infinite;
+}
+
+@keyframes ms-shimmer {
+  0% {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+.ms-shimmer {
+  animation: ms-shimmer 2.6s ease-out infinite;
+}
+
+@keyframes ms-cloud {
+  0%,
+  100% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+.ms-cloud {
+  animation: ms-cloud 14s ease-in-out infinite;
+}
+
+@keyframes ms-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.4);
+  }
+}
+.ms-flap {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ms-flap 0.7s ease-in-out infinite;
+}
+
+@keyframes ms-fly {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(18px, -8px);
+  }
+}
+.ms-fly {
+  animation: ms-fly 9s ease-in-out infinite;
+}
+
+@keyframes ms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ms-spin {
+  animation: ms-spin 60s linear infinite;
+}
+
+/* ---- Fire and smoke ------------------------------------------------------ */
+
+@keyframes ms-flicker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(0.9, 1.14);
+  }
+  50% {
+    transform: scale(1.06, 0.9);
+  }
+  75% {
+    transform: scale(0.95, 1.08);
+  }
+}
+.ms-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ms-flicker 0.85s ease-in-out infinite;
+}
+
+@keyframes ms-glow {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+.ms-glow {
+  animation: ms-glow 1.7s ease-in-out infinite;
+}
+
+@keyframes ms-smoke {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(16px, -96px) scale(2.3);
+    opacity: 0;
+  }
+}
+.ms-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ms-smoke 4.2s ease-out infinite;
+}
+
+@keyframes ms-stir {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+.ms-stir {
+  animation: ms-stir 2.4s ease-in-out infinite;
+}
+
+/* ---- Winnowing ---------------------------------------------------------- */
+
+@keyframes ms-winnow {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  35% {
+    transform: rotate(-9deg);
+  }
+  55% {
+    transform: rotate(4deg);
+  }
+}
+.ms-winnow {
+  animation: ms-winnow 1.6s ease-in-out infinite;
+}
+
+@keyframes ms-hop {
+  0%,
+  30%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-9px);
+  }
+  60% {
+    transform: translateY(0);
+  }
+}
+.ms-hop {
+  animation: ms-hop 1.6s ease-in-out infinite;
+}
+
+/* ---- Popping: strike, seed, pearl and burst share one 1.8s beat ---------- */
+
+@keyframes ms-strike {
+  0%,
+  30% {
+    transform: rotate(-62deg);
+  }
+  42% {
+    transform: rotate(3deg);
+  }
+  46% {
+    transform: rotate(0deg);
+  }
+  64% {
+    transform: rotate(-38deg);
+  }
+  100% {
+    transform: rotate(-62deg);
+  }
+}
+.ms-strike {
+  animation: ms-strike 1.8s ease-in-out infinite;
+}
+
+@keyframes ms-seed {
+  0%,
+  43% {
+    opacity: 1;
+  }
+  44%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.ms-seed {
+  animation: ms-seed 1.8s linear infinite;
+}
+
+@keyframes ms-pearl {
+  0%,
+  43% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(0, -3px) scale(1.3);
+  }
+  56%,
+  66% {
+    transform: translate(0, -2px) scale(1);
+  }
+  80% {
+    transform: translate(-26px, -28px) scale(1);
+  }
+  92% {
+    transform: translate(-48px, -13px) scale(0.92);
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: translate(-50px, -11px) scale(0.9);
+    opacity: 0;
+  }
+}
+.ms-pearl {
+  animation: ms-pearl 1.8s ease-in-out infinite;
+}
+
+@keyframes ms-burst {
+  0%,
+  43% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  47% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ms-burst {
+  animation: ms-burst 1.8s ease-out infinite;
+}
+
+/* ---- Port: crane cycle (7s) ---------------------------------------------- */
+
+@keyframes ms-trolley {
+  0%,
+  16% {
+    transform: translateX(0);
+  }
+  40%,
+  66% {
+    transform: translateX(96px);
+  }
+  88%,
+  100% {
+    transform: translateX(0);
+  }
+}
+.ms-trolley {
+  animation: ms-trolley 7s ease-in-out infinite;
+}
+
+@keyframes ms-cable {
+  0%,
+  6% {
+    transform: scaleY(1.82);
+  }
+  16%,
+  40% {
+    transform: scaleY(0.6);
+  }
+  52%,
+  62% {
+    transform: scaleY(1.16);
+  }
+  70%,
+  88% {
+    transform: scaleY(0.6);
+  }
+  97%,
+  100% {
+    transform: scaleY(1.82);
+  }
+}
+.ms-cable {
+  animation: ms-cable 7s ease-in-out infinite;
+}
+
+@keyframes ms-load {
+  0%,
+  6% {
+    transform: translateY(182px);
+    opacity: 1;
+  }
+  16%,
+  40% {
+    transform: translateY(60px);
+  }
+  52%,
+  62% {
+    transform: translateY(116px);
+    opacity: 1;
+  }
+  64% {
+    opacity: 0;
+  }
+  70%,
+  88% {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  96% {
+    transform: translateY(182px);
+    opacity: 0;
+  }
+  98%,
+  100% {
+    transform: translateY(182px);
+    opacity: 1;
+  }
+}
+.ms-load {
+  animation: ms-load 7s ease-in-out infinite;
+}
+
+/* ---- Visitor pops -------------------------------------------------------- */
+
+@keyframes ms-user-pop {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  22% {
+    transform: scale(1.35);
+  }
+  34% {
+    transform: scale(1);
+  }
+  75% {
+    transform: translateY(-14px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px) scale(0.85);
+    opacity: 0;
+  }
+}
+.ms-user-pop {
+  animation: ms-user-pop 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes ms-user-burst {
+  0% {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+.ms-user-burst {
+  animation: ms-user-burst 0.55s ease-out forwards;
+}
+
+/* ---- Voyage: the ship's wake while under way ------------------------------ */
+
+@keyframes ms-wake {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-26px);
+    opacity: 0;
+  }
+}
+.ms-wake {
+  animation: ms-wake 1.6s linear infinite;
+}
+
+@keyframes ms-spray {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.ms-spray {
+  animation: ms-spray 1.1s ease-in-out infinite;
+}
+
+/* ---- Voyage: near swells, and the night sky ------------------------------ */
+
+@keyframes ms-swell {
+  0%,
+  100% {
+    transform: translate(-5px, 1px) scale(1, 0.9);
+  }
+  50% {
+    transform: translate(5px, -1px) scale(1, 1.08);
+  }
+}
+.ms-swell {
+  animation: ms-swell 4.8s ease-in-out infinite;
+}
+
+@keyframes ms-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+.ms-twinkle {
+  animation: ms-twinkle 3.4s ease-in-out infinite;
+}
+
+.ms-turbine {
+  animation: ms-spin 7s linear infinite;
+}
+
+@keyframes ms-blink {
+  0%,
+  55%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  95% {
+    opacity: 0.15;
+  }
+}
+.ms-blink {
+  animation: ms-blink 1.4s steps(1, end) infinite;
+}
+
+/* ---- Destination port: quay crane unloading (8s) -------------------------- */
+
+@keyframes ms-unload-trolley {
+  0%,
+  24% {
+    transform: translateX(0);
+  }
+  46%,
+  70% {
+    transform: translateX(140px);
+  }
+  92%,
+  100% {
+    transform: translateX(0);
+  }
+}
+.ms-unload-trolley {
+  animation: ms-unload-trolley 8s ease-in-out infinite;
+}
+
+@keyframes ms-unload-cable {
+  0%,
+  8% {
+    transform: scaleY(1.1);
+  }
+  24%,
+  46% {
+    transform: scaleY(0.4);
+  }
+  60%,
+  68% {
+    transform: scaleY(1.6);
+  }
+  80%,
+  92% {
+    transform: scaleY(0.4);
+  }
+  100% {
+    transform: scaleY(1.1);
+  }
+}
+.ms-unload-cable {
+  animation: ms-unload-cable 8s ease-in-out infinite;
+}
+
+@keyframes ms-unload-load {
+  0%,
+  8% {
+    transform: translateY(110px);
+    opacity: 1;
+  }
+  24%,
+  46% {
+    transform: translateY(40px);
+  }
+  60%,
+  66% {
+    transform: translateY(163px);
+    opacity: 1;
+  }
+  71% {
+    transform: translateY(163px);
+    opacity: 0;
+  }
+  80%,
+  92% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  97% {
+    transform: translateY(110px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(110px);
+    opacity: 1;
+  }
+}
+.ms-unload-load {
+  animation: ms-unload-load 8s ease-in-out infinite;
+}
+
+/* The official's pen ticks a line, and the tick shows, every 2.4s */
+@keyframes ms-tick {
+  0%,
+  40%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+  58% {
+    transform: rotate(-5deg);
+  }
+  66% {
+    transform: rotate(3deg);
+  }
+}
+.ms-tick {
+  animation: ms-tick 2.4s ease-in-out infinite;
+}
+
+@keyframes ms-tick-mark {
+  0%,
+  55% {
+    opacity: 0;
+  }
+  65%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.ms-tick-mark {
+  animation: ms-tick-mark 2.4s ease-in-out infinite;
+}
+
+/* ---- Delivery: van idling, note signed, carton opened (6s beat) ----------- */
+
+@keyframes ms-idle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.7px);
+  }
+}
+.ms-idle {
+  animation: ms-idle 0.32s ease-in-out infinite;
+}
+
+@keyframes ms-puff {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-16px, -12px) scale(1.8);
+    opacity: 0;
+  }
+}
+.ms-puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ms-puff 2.7s ease-out infinite;
+}
+
+@keyframes ms-sign {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-1px, 1.2px);
+  }
+  40% {
+    transform: translate(1px, -0.6px);
+  }
+  60% {
+    transform: translate(2.4px, 1px);
+  }
+  80% {
+    transform: translate(3.6px, -0.4px);
+  }
+}
+.ms-sign {
+  animation: ms-sign 1.5s ease-in-out infinite;
+}
+
+@keyframes ms-signature {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  70%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.ms-signature {
+  stroke-dasharray: 1;
+  animation: ms-signature 3s ease-in-out infinite;
+}
+
+@keyframes ms-flap-left {
+  0%,
+  10%,
+  100% {
+    transform: rotate(0deg);
+  }
+  26%,
+  84% {
+    transform: rotate(-128deg);
+  }
+  94% {
+    transform: rotate(-6deg);
+  }
+}
+.ms-flap-left {
+  animation: ms-flap-left 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes ms-flap-right {
+  0%,
+  10%,
+  100% {
+    transform: rotate(0deg);
+  }
+  26%,
+  84% {
+    transform: rotate(128deg);
+  }
+  94% {
+    transform: rotate(6deg);
+  }
+}
+.ms-flap-right {
+  animation: ms-flap-right 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Pearls float up while the flaps are open; positive delays keep them in step with the flaps */
+@keyframes ms-rise-pearl {
+  0%,
+  26% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  32% {
+    transform: translate(0, -8px) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(3px, -30px) scale(1);
+  }
+  66% {
+    transform: translate(-2px, -52px) scale(0.95);
+    opacity: 1;
+  }
+  74%,
+  100% {
+    transform: translate(1px, -62px) scale(0.8);
+    opacity: 0;
+  }
+}
+.ms-rise-pearl {
+  animation: ms-rise-pearl 6s ease-out infinite both;
+}
+
+@keyframes ms-carton-glow {
+  0%,
+  16%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  34%,
+  76% {
+    opacity: 0.26;
+  }
+}
+.ms-carton-glow {
+  animation: ms-carton-glow 6s ease-in-out infinite;
+}
+
+@keyframes ms-carton-sparkle {
+  0%,
+  44% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  62%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ms-carton-sparkle {
+  animation: ms-carton-sparkle 6s ease-out infinite;
+}
