@@ -2,13 +2,11 @@ import foxnutGraded from "@/assets/images/foxnut-graded.webp";
 import foxnutHandPopped from "@/assets/images/foxnut-handpopped.webp";
 import foxnutRaw from "@/assets/images/foxnut-raw.webp";
 import foxnutRoasted from "@/assets/images/foxnut-roasted.webp";
-import type { CaptionedImage, LabelledValue } from "@/types/content";
+import type { CaptionedImage } from "@/types/content";
 
 export type Find = {
   slug: string;
   name: string;
-  /** Local name, shown as a secondary label */
-  localName?: string;
   /** Drives the filter chips on /finds */
   category: string;
   region: string;
@@ -20,7 +18,6 @@ export type Find = {
   availability: string;
   description: string;
   tags: readonly string[];
-  specs: readonly LabelledValue[];
   images: readonly CaptionedImage[];
 };
 
@@ -29,7 +26,6 @@ export const FINDS: readonly Find[] = [
   {
     slug: "fox-nuts",
     name: "Fox Nuts",
-    localName: "Makhana",
     category: "Fox Nuts",
     region: "Bihar",
     season: "Aug – Oct",
@@ -38,14 +34,6 @@ export const FINDS: readonly Find[] = [
     description:
       "The seed of the prickly water lily, gathered from the ponds of Bihar and popped by hand over wood fires. Supplied dried, raw or roasted, graded by size, in bulk or retail packs.",
     tags: ["Dried", "Hand-popped", "Raw or roasted", "Graded by size", "Bulk or retail packs"],
-    specs: [
-      { label: "Origin", value: "Bihar, India" },
-      { label: "Season", value: "Harvested August to October" },
-      { label: "Supply", value: "Year-round" },
-      { label: "Forms", value: "Dried · Raw · Roasted & flavoured" },
-      { label: "Grading", value: "By size — small, medium, large" },
-      { label: "Packing", value: "Bulk or retail packs" },
-    ],
     images: [
       {
         src: foxnutRaw,

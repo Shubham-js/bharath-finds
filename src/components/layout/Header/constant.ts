@@ -4,6 +4,7 @@ export const HEADER_TEST_IDS = {
   desktopNav: "site-header-desktop-nav",
   navLink: "site-header-nav-link",
   enquireLink: "site-header-enquire-link",
+  mobileEnquireLink: "site-header-mobile-enquire-link",
   menuButton: "site-header-menu-button",
   mobileMenu: "site-header-mobile-menu",
   mobileLink: "site-header-mobile-link",

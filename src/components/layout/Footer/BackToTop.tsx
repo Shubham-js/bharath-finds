@@ -16,10 +16,10 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       data-test={FOOTER_TEST_IDS.backToTop}
-      className="group inline-flex items-center gap-3 text-sm font-medium text-beige-100"
+      className="group inline-flex items-center gap-3 text-sm font-medium text-maroon-700"
     >
       {FOOTER.backToTop}
-      <span className="grid size-10 place-items-center rounded-full border border-(--line) transition-colors duration-500 group-hover:border-brass group-hover:bg-brass group-hover:text-maroon-900">
+      <span className="grid size-10 place-items-center rounded-full border border-(--line) transition-colors duration-500 group-hover:border-maroon-700 group-hover:bg-maroon-700 group-hover:text-beige-100">
         <ArrowUp className="size-4 transition-transform duration-500 ease-out-expo group-hover:-translate-y-0.5" />
       </span>
     </button>

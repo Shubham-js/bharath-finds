@@ -19,7 +19,6 @@ export function fakeFind(overrides: Partial<Find> = {}): Find {
   return {
     slug: "fox-nuts",
     name: "Fox Nuts",
-    localName: "Makhana",
     category: "Fox Nuts",
     region: "Bihar",
     season: "Aug – Oct",
@@ -27,7 +26,6 @@ export function fakeFind(overrides: Partial<Find> = {}): Find {
     availability: "Harvest Aug to Oct, supplied year-round",
     description: "The seed of the prickly water lily.",
     tags: ["Dried", "Hand-popped"],
-    specs: [{ label: "Origin", value: "Bihar, India" }],
     images: fakeCaptionedImages(2),
     ...overrides,
   };

@@ -15,13 +15,9 @@ export const PRIMARY_NAV: readonly NavItem[] = [
   { href: ROUTES.about, label: "About us" },
   { href: ROUTES.finds, label: "Finds" },
   { href: ROUTES.assurance, label: "Assurance" },
-  { href: ROUTES.origins, label: "Origins" },
 ];
 
 export const ENQUIRE_NAV: NavItem = { href: ROUTES.enquire, label: "Enquire" };
-
-/** Routes whose first screen is maroon, so the header starts light-on-dark. */
-export const DARK_HERO_ROUTES: readonly string[] = [ROUTES.origins];
 
 export const MARQUEE_PHRASES = [
   "Sourced in India",

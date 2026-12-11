@@ -6,7 +6,6 @@ import { useCallback, useRef, useState, type KeyboardEvent } from "react";
 
 import { ChevronLeft, ChevronRight } from "@/components/ui/icons/icons";
 import type { CaptionedImage } from "@/types/content";
-import { formatIndex } from "@/utils/text";
 
 import { CAROUSEL_COPY, CAROUSEL_TEST_IDS } from "./constant";
 import { getCarouselKeyAction, getScrollOffsetForSlide, getSlideIndexFromScroll } from "./helper";
@@ -53,7 +52,7 @@ export function ImageCarousel({ name, images, sizes, className }: Props) {
   };
 
   const arrowClass =
-    "grid size-11 place-items-center rounded-full bg-beige-100/90 text-maroon-700 shadow-[0_10px_24px_-12px_rgb(40_14_23/0.6)] backdrop-blur transition-[background-color,color,opacity] duration-300 hover:bg-maroon-700 hover:text-beige-100 disabled:pointer-events-none disabled:opacity-0 [&_svg]:size-5";
+    "grid size-[2.6rem] place-items-center rounded-full bg-beige-100/92 text-maroon-700 shadow-[0_6px_18px_-8px_rgb(74_30_43/0.55)] transition-[background-color,color,opacity] duration-300 hover:bg-terracotta hover:text-beige-100 disabled:pointer-events-none disabled:opacity-0 [&_svg]:size-[1.05rem] [&_svg]:stroke-2";
 
   return (
     <div
@@ -61,7 +60,7 @@ export function ImageCarousel({ name, images, sizes, className }: Props) {
       aria-roledescription={CAROUSEL_COPY.roleDescription}
       aria-label={CAROUSEL_COPY.regionLabel(name)}
       data-test={CAROUSEL_TEST_IDS.root}
-      className={clsx("relative overflow-hidden bg-beige-300", className)}
+      className={clsx("relative overflow-hidden bg-beige-200", className)}
     >
       <div
         ref={trackRef}
@@ -89,14 +88,14 @@ export function ImageCarousel({ name, images, sizes, className }: Props) {
               loading={index === 0 ? "eager" : "lazy"}
               className="object-cover"
             />
-            <figcaption className="absolute bottom-16 left-5 rounded-full bg-beige-100/90 px-3.5 py-1.5 text-xs font-semibold text-maroon-700 backdrop-blur">
+            <figcaption className="absolute bottom-[2.6rem] left-[0.9rem] rounded-full bg-beige-100/92 px-3 py-[0.3rem] text-[0.8rem] font-medium text-maroon-700">
               {image.caption}
             </figcaption>
           </figure>
         ))}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-4 [&>*]:pointer-events-auto">
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-between px-[0.7rem] [&>*]:pointer-events-auto">
         <button
           type="button"
           onClick={() => goTo(active - 1)}
@@ -119,34 +118,27 @@ export function ImageCarousel({ name, images, sizes, className }: Props) {
         </button>
       </div>
 
-      <div className="absolute inset-x-5 bottom-5 flex items-center justify-between">
-        <div className="flex gap-1 rounded-full bg-maroon-900/45 px-2 backdrop-blur">
-          {images.map((image, index) => (
-            <button
-              key={image.caption}
-              type="button"
-              onClick={() => goTo(index)}
-              aria-label={CAROUSEL_COPY.dotLabel(index + 1, image.caption)}
-              aria-current={index === active}
-              data-test={CAROUSEL_TEST_IDS.dot}
-              className="group grid h-6 place-items-center"
-            >
-              <span
-                className={clsx(
-                  "block h-1.5 rounded-full transition-[width,background-color] duration-500 ease-out-expo",
-                  index === active ? "w-6 bg-beige-100" : "w-1.5 bg-beige-100/55 group-hover:bg-beige-100/80",
-                )}
-              />
-            </button>
-          ))}
-        </div>
-        <p
-          aria-hidden
-          data-test={CAROUSEL_TEST_IDS.counter}
-          className="rounded-full bg-maroon-900/55 px-3 py-1 text-xs font-semibold text-beige-100 tabular-nums backdrop-blur"
-        >
-          {formatIndex(active + 1)} / {formatIndex(count)}
-        </p>
+      <div className="absolute inset-x-0 bottom-2 flex justify-center gap-[0.45rem]">
+        {images.map((image, index) => (
+          <button
+            key={image.caption}
+            type="button"
+            onClick={() => goTo(index)}
+            aria-label={CAROUSEL_COPY.dotLabel(index + 1, image.caption)}
+            aria-current={index === active}
+            data-test={CAROUSEL_TEST_IDS.dot}
+            className="group grid h-6 place-items-center"
+          >
+            <span
+              className={clsx(
+                "block h-2 rounded-full transition-[width,background-color,box-shadow] duration-500 ease-out-expo",
+                index === active
+                  ? "w-[1.4rem] bg-terracotta"
+                  : "w-2 bg-beige-100/75 shadow-[0_0_0_1px_rgb(74_30_43/0.25)] group-hover:bg-beige-100",
+              )}
+            />
+          </button>
+        ))}
       </div>
     </div>
   );

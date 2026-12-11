@@ -2,12 +2,13 @@
 
 /* ==========================================================================
    Bharath Finds — design tokens
-   Maroon + beige, Fraunces for display, Hanken Grotesk for text.
+   Maroon + beige, set in Hanken Grotesk throughout. Fraunces survives only in the logo's wordmark.
    ========================================================================== */
 
 @theme inline {
-  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  /* The logo's stacked wordmark only (Logo.tsx): every other line of type on the site is Hanken Grotesk */
+  --font-wordmark: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
   /* Inline, so a --marquee-duration set on the element is read there (a plain @theme value resolves once, on :root). */
   --animate-marquee: marquee var(--marquee-duration, 38s) linear infinite;
 }
@@ -38,23 +39,47 @@
   --color-terracotta: #b85a36;
   --color-terracotta-light: #e08a5f;
 
-  --text-display-2xl: clamp(3.4rem, 9.2vw, 10rem);
-  --text-display-2xl--line-height: 0.9;
-  --text-display-2xl--letter-spacing: -0.04em;
-  --text-display-xl: clamp(3rem, 7.2vw, 7.5rem);
-  --text-display-xl--line-height: 0.94;
-  --text-display-xl--letter-spacing: -0.035em;
-  --text-display-lg: clamp(2.5rem, 5.4vw, 5.5rem);
-  --text-display-lg--line-height: 0.98;
-  --text-display-lg--letter-spacing: -0.03em;
-  --text-display-md: clamp(2rem, 3.8vw, 3.75rem);
-  --text-display-md--line-height: 1.05;
-  --text-display-md--letter-spacing: -0.025em;
-  --text-display-sm: clamp(1.55rem, 2.4vw, 2.3rem);
-  --text-display-sm--line-height: 1.16;
-  --text-display-sm--letter-spacing: -0.018em;
-  --text-lead: clamp(1.125rem, 1.35vw, 1.3rem);
+  /*
+   * Type scale: one size per role, fluid from a 390px phone to a 1440px desktop (px, phone → desktop).
+   * Each step clearly outranks the next, so a section's title always leads its own content:
+   *   display 44 → 84   the home hero's headline only
+   *   h1      40 → 72   page titles
+   *   h2      30 → 48   section titles, and the closing invitation
+   *   h3      24 → 30   card titles
+   *   h4      20 → 24   item titles and short statements
+   *   lead    18 → 19   the paragraph that opens a page or section
+   *   body    17        set on <body>; text-sm (14) for small print, .eyebrow (13) for labels
+   * Pick the class by role, not by element: a statement paragraph can take text-h4.
+   */
+  --text-display: clamp(2.75rem, 1.821rem + 3.81vw, 5.25rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 500;
+  --text-h1: clamp(2.5rem, 1.757rem + 3.048vw, 4.5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 500;
+  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 500;
+  --text-h3: clamp(1.5rem, 1.361rem + 0.571vw, 1.875rem);
+  --text-h3--line-height: 1.18;
+  --text-h3--letter-spacing: -0.015em;
+  --text-h3--font-weight: 500;
+  --text-h4: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+  --text-h4--line-height: 1.3;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h4--font-weight: 500;
+  --text-lead: clamp(1.125rem, 1.102rem + 0.095vw, 1.1875rem);
   --text-lead--line-height: 1.6;
+
+  /*
+   * Vertical rhythm. Every page section takes its spacing from these two, so the whole site tightens or loosens
+   * here: `py-section` (or `pt-`/`pb-`) at each end of a section, `mt-stack` between its intro and its body.
+   */
+  --spacing-section: clamp(3.5rem, 6vw, 5.5rem);
+  --spacing-stack: clamp(2.5rem, 4.5vw, 4rem);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -100,7 +125,8 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 1rem);
-    background: var(--color-maroon-950);
+    /* Matches the footer, so over-scrolling past it shows no seam */
+    background: var(--color-beige-200);
   }
 
   body {
@@ -117,9 +143,7 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-variation-settings: "opsz" 144, "SOFT" 0;
+    font-weight: 500;
     text-wrap: balance;
   }
 
@@ -127,12 +151,10 @@
     text-wrap: pretty;
   }
 
-  /* Italic emphasis inside display type picks up the surface accent */
-  :where(h1, h2, h3, .font-serif) em {
+  /* Emphasis (the *marked* words in titles and statements) is italic, in the surface's accent colour */
+  em {
     font-style: italic;
-    font-weight: 300;
     color: var(--em);
-    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
   }
 
   ::selection {
@@ -197,17 +219,23 @@
   padding-inline: max(var(--shell-pad), calc((100% - var(--shell-max)) / 2 + var(--shell-pad)));
 }
 
+/* Small uppercase label for items: facts, counters, captions, footer column headings */
 @utility eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   line-height: 1.4;
 }
 
-@utility opsz-text {
-  font-variation-settings: "opsz" 24, "SOFT" 50;
+/* The uppercase label that opens a page or a section (Eyebrow, PageHero, the home hero): 14 → 16px, a step
+   up from .eyebrow and a third of the section title's size on desktop */
+@utility eyebrow-lg {
+  font-size: clamp(0.875rem, 0.829rem + 0.19vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.3;
 }
 
 /* Surface utilities carry colour tokens only; set the background explicitly alongside. */
@@ -360,6 +388,50 @@
     box-shadow: inset 0 0 0 1px currentColor;
   }
 
+  /* Compact size, for the header */
+  .btn-sm {
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.3rem 0.3rem 1.15rem;
+    font-size: 0.875rem;
+  }
+  .btn-sm:not(:has(.btn-icon)) {
+    padding-right: 1.15rem;
+  }
+  .btn-sm .btn-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+  .btn-sm .btn-icon svg {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  /* The call to action that matters most: fills with the brand terracotta on hover */
+  .btn-accent {
+    --btn-fill: var(--color-terracotta);
+    /* White, not beige: 4.6:1 on terracotta, where beige-100 would fall short of AA at 3.9:1 */
+    --btn-fill-fg: var(--color-white, #fff);
+  }
+  .btn-accent:hover {
+    box-shadow: 0 12px 26px -14px rgb(184 90 54 / 0.85);
+  }
+
+  /* A white glint sweeps across every 2 seconds to catch the eye; reduced motion stills it (see the end) */
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.3) 50%, transparent 65%);
+    transform: translateX(-110%);
+    animation: btn-shine 2s var(--ease-in-out-quart) 1.5s infinite;
+    pointer-events: none;
+  }
+  .btn-shine:hover::after {
+    visibility: hidden;
+  }
+
   /* ---- Text link with a travelling underline --------------------------- */
   .link-u {
     background-image: linear-gradient(currentColor, currentColor);
@@ -429,7 +501,7 @@
     border-radius: 0;
     padding: 1.6rem 0 0.7rem;
     font: inherit;
-    font-size: 1.1rem;
+    font-size: 1.0625rem;
     color: inherit;
     transition: border-color 0.3s;
     resize: vertical;
@@ -451,7 +523,7 @@
     position: absolute;
     left: 0;
     top: 1.65rem;
-    font-size: 1.1rem;
+    font-size: 1.0625rem;
     color: var(--muted);
     pointer-events: none;
     transform-origin: left top;
@@ -507,6 +579,17 @@
   }
   100% {
     transform: translateX(0);
+  }
+}
+
+/* Rests for the first third of each 2s cycle, then sweeps across in 1.3s */
+@keyframes btn-shine {
+  0%,
+  34% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
   }
 }
 

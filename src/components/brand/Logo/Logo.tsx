@@ -34,12 +34,12 @@ type LogoProps = {
   size?: "sm" | "md" | "lg";
 };
 
-/** Mark + stacked wordmark, as used in the header and footer. */
+/** Mark + stacked wordmark, as used in the header and footer. The wordmark is the one place the brand serif remains. */
 export function Logo({ className, size = "md" }: LogoProps) {
   return (
     <span
       className={clsx(
-        "inline-flex items-center gap-3 font-serif leading-none",
+        "inline-flex items-center gap-3 font-wordmark leading-none",
         size === "sm" && "text-base",
         size === "md" && "text-[1.15rem]",
         size === "lg" && "text-[1.5rem]",

@@ -24,7 +24,7 @@ export default function EnquirePage() {
           lead={ENQUIRE_PAGE.lead}
         />
         <section className="surface-light bg-beige-100">
-          <div className="shell pb-[clamp(5rem,10vw,8rem)]">
+          <div className="shell pb-section">
             <div className="mx-auto max-w-3xl">
               <Suspense fallback={<EnquiryFormShimmer />}>
                 <EnquiryFormWithParams productOptions={PRODUCT_OPTIONS} />

@@ -44,14 +44,6 @@ export function ChevronRight(props: IconProps) {
   );
 }
 
-export function Plus(props: IconProps) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
 export function Check(props: IconProps) {
   return (
     <svg {...base} {...props}>

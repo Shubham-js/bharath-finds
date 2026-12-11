@@ -10,6 +10,16 @@ export type Credential = {
   group: "registration" | "consignment";
 };
 
+/**
+ * The credential groups on show, in order. Each is a section on the Assurance page (and a count in its hero), and its
+ * credentials are tiles in the home page's Assurance section. "consignment" ("With every consignment", titled
+ * "Papers that travel") is hidden for now: uncomment it to bring it back on both pages.
+ */
+export const SHOWN_CREDENTIAL_GROUPS: ReadonlyArray<Credential["group"]> = [
+  "registration",
+  // "consignment",
+];
+
 export const CREDENTIALS: readonly Credential[] = [
   {
     abbr: "IEC",

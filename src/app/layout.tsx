@@ -8,17 +8,19 @@ import { SITE } from "@/content/site";
 
 import "./globals.css";
 
-const fraunces = Fraunces({
+/** The site's typeface, for headings, text and labels alike. Its italic carries the brand's *emphasis*. */
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
-  variable: "--font-fraunces",
+  variable: "--font-hanken",
   display: "swap",
 });
 
-const hankenGrotesk = Hanken_Grotesk({
+/** The logo's wordmark only, at its one weight, so it costs a single small file. */
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  weight: "300",
+  variable: "--font-fraunces",
   display: "swap",
 });
 

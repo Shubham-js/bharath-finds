@@ -9,10 +9,10 @@ export function ClearanceSteps() {
 
   return (
     <section className="surface-light bg-beige-100">
-      <div className="shell py-[clamp(6rem,11vw,9rem)]">
-        <SectionIntro index={3} eyebrow={clearance.eyebrow} title={clearance.title} size="md" />
+      <div className="shell py-section">
+        <SectionIntro eyebrow={clearance.eyebrow} title={clearance.title} />
 
-        <ol className="relative mt-[clamp(3rem,6vw,5rem)] grid gap-10 md:grid-cols-4 md:gap-6">
+        <ol className="relative mt-stack grid gap-10 md:grid-cols-4 md:gap-6">
           <span aria-hidden className="absolute top-5 right-0 left-0 hidden h-px bg-(--line) md:block" />
           {clearance.steps.map((step, index) => (
             <li key={step.title} className="relative">
@@ -21,7 +21,7 @@ export function ClearanceSteps() {
                   {formatIndex(index + 1)}
                 </span>
                 <div>
-                  <h3 className="font-serif text-display-sm font-light">{step.title}</h3>
+                  <h3 className="text-h4">{step.title}</h3>
                   <p className="mt-3 max-w-[30ch] text-(--muted)">{step.body}</p>
                 </div>
               </Reveal>

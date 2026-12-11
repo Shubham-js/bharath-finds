@@ -141,8 +141,6 @@ export const HOME_JOURNEY = {
   eyebrow: "From pond to port",
   title: "Every find has an *origin.*",
   body: "Five stops, the same for every find. We show you each one, because it is the part most exporters leave out.",
-  cta: { href: ROUTES.origins, label: "See the whole journey" } satisfies CallToAction,
-  ctaTitle: "Know the journey, and you know the *product.*",
 } as const;
 
 export const HOME_ASSURANCE = {

@@ -50,16 +50,16 @@ export function FeaturedFind() {
 
   return (
     <section data-test={FEATURED_FIND_TEST_IDS.root} className="surface-dark relative overflow-hidden bg-maroon-900">
-      <div className="shell grid gap-16 py-[clamp(6rem,12vw,10rem)] lg:grid-cols-12 lg:gap-10">
+      <div className="shell grid gap-16 py-section lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col lg:col-span-6">
-          <SectionIntro index={3} eyebrow={HOME_FEATURED.eyebrow} title={HOME_FEATURED.title} titleClassName="max-w-[14ch]" />
+          <SectionIntro eyebrow={HOME_FEATURED.eyebrow} title={HOME_FEATURED.title} titleClassName="max-w-[14ch]" />
           <p className="mt-6 max-w-[46ch] text-(--muted)">{FEATURED.description}</p>
 
           <dl className="mt-10 grid grid-cols-3 gap-4 border-y border-(--line) py-6">
             {FACTS.map((fact) => (
               <div key={fact.label}>
                 <dt className="eyebrow text-brass/80">{fact.label}</dt>
-                <dd className="mt-1.5 font-serif text-lg font-light sm:text-xl">{fact.value}</dd>
+                <dd className="mt-1.5 font-medium">{fact.value}</dd>
               </div>
             ))}
           </dl>
@@ -100,7 +100,7 @@ export function FeaturedFind() {
                   </span>
                   <span
                     className={clsx(
-                      "font-serif text-display-sm font-light transition-[translate,opacity] duration-700 ease-out-expo",
+                      "text-h4 font-normal transition-[translate,opacity] duration-700 ease-out-expo",
                       isSelected ? "translate-x-2 italic" : "opacity-55 group-hover:opacity-90",
                     )}
                   >

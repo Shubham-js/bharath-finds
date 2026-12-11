@@ -94,7 +94,7 @@ export function MobileMenu({ isOpen, pathname, onDismiss, onNavigate }: Props) {
                         onClick={onNavigate}
                         aria-current={isActive ? "page" : undefined}
                         data-test={HEADER_TEST_IDS.mobileLink}
-                        className="group flex items-baseline gap-5 py-4 font-serif text-[clamp(2.2rem,9vw,3.4rem)] leading-none font-light"
+                        className="group flex items-baseline gap-5 py-4 text-h2 leading-none"
                       >
                         <span className="eyebrow w-7 text-brass tabular-nums">{formatIndex(index + 1)}</span>
                         <span className="transition-transform duration-500 ease-out-expo group-hover:translate-x-2 group-aria-[current=page]:italic">

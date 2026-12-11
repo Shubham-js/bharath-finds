@@ -1,23 +1,20 @@
-import { DARK_HERO_ROUTES } from "@/content/site";
-
 import { HEADER_SCROLL } from "./constant";
 
 /** `onDark`: light text over maroon. `onLight`: maroon text over beige. */
 export type HeaderTone = "onDark" | "onLight";
 
 type ToneInput = {
-  pathname: string;
   isAtTop: boolean;
   isMenuOpen: boolean;
 };
 
-export function getHeaderTone({ pathname, isAtTop, isMenuOpen }: ToneInput): HeaderTone {
-  if (isMenuOpen) return "onDark";
-  return isAtTop && DARK_HERO_ROUTES.includes(pathname) ? "onDark" : "onLight";
+/** Every page opens on a light section, so the header is maroon-on-beige except over the open menu. */
+export function getHeaderTone({ isMenuOpen }: Pick<ToneInput, "isMenuOpen">): HeaderTone {
+  return isMenuOpen ? "onDark" : "onLight";
 }
 
 /** The header is see-through at the top of the page and whenever the menu covers the screen. */
-export function isHeaderTransparent({ isAtTop, isMenuOpen }: Omit<ToneInput, "pathname">): boolean {
+export function isHeaderTransparent({ isAtTop, isMenuOpen }: ToneInput): boolean {
   return isAtTop || isMenuOpen;
 }
 

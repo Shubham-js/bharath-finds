@@ -17,6 +17,7 @@ export const headerPageObjects = {
   getCurrentDesktopLink: () =>
     screen.getAllByTestId(HEADER_TEST_IDS.navLink).find((link) => link.getAttribute("aria-current") === "page") ?? null,
   getEnquireLink: () => screen.getByTestId(HEADER_TEST_IDS.enquireLink),
+  queryMobileEnquireLink: () => screen.queryByTestId(HEADER_TEST_IDS.mobileEnquireLink),
   getMenuButton: () => screen.getByTestId(HEADER_TEST_IDS.menuButton),
   queryMobileMenu: () => screen.queryByTestId(HEADER_TEST_IDS.mobileMenu),
   getMobileLinks: () => screen.getAllByTestId(HEADER_TEST_IDS.mobileLink),

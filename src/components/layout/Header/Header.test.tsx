@@ -25,6 +25,14 @@ describe("Header", () => {
     expect(po.getEnquireLink()).toHaveAttribute("href", "/enquire");
   });
 
+  it("keeps enquire one tap away on phones, and leaves it to the menu once that is open", async () => {
+    po.renderHeader();
+    expect(po.queryMobileEnquireLink()).toHaveAttribute("href", "/enquire");
+
+    await po.toggleMenu();
+    expect(po.queryMobileEnquireLink()).not.toBeInTheDocument();
+  });
+
   it("marks the current section", () => {
     navigation.pathname = "/finds";
     po.renderHeader();
@@ -32,12 +40,7 @@ describe("Header", () => {
     expect(po.getCurrentDesktopLink()).toHaveAttribute("href", "/finds");
   });
 
-  it("starts light-on-dark over a maroon hero and maroon-on-beige elsewhere", () => {
-    navigation.pathname = "/origins";
-    const { unmount } = po.renderHeader();
-    expect(po.getTone()).toBe("onDark");
-    unmount();
-
+  it("starts maroon-on-beige on inner pages too", () => {
     navigation.pathname = "/about";
     po.renderHeader();
     expect(po.getTone()).toBe("onLight");
@@ -95,8 +98,9 @@ describe("Header", () => {
 });
 
 describe("header helpers", () => {
-  it("is always light-on-dark while the menu is open", () => {
-    expect(getHeaderTone({ pathname: "/about", isAtTop: false, isMenuOpen: true })).toBe("onDark");
+  it("is light-on-dark only while the menu is open", () => {
+    expect(getHeaderTone({ isMenuOpen: true })).toBe("onDark");
+    expect(getHeaderTone({ isMenuOpen: false })).toBe("onLight");
   });
 
   it("is transparent at the top or while the menu is open", () => {

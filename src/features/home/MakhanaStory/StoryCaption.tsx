@@ -47,7 +47,7 @@ export function StoryCaption({ activeIndex, railProgress, onSelectChapter, isHid
             <p className="eyebrow text-brass">
               {HOME_STORY.chapterLabel(activeIndex + 1, CHAPTERS.length)} · {chapter.name}
             </p>
-            <p className="mt-2 font-serif text-[1.35rem] leading-[1.12] font-light text-beige-50 story-wide:mt-2.5 story-wide:text-[1.75rem] story-short:mt-1.5 story-short:text-[1.2rem]">
+            <p className="mt-2 text-[1.25rem] leading-[1.15] font-medium tracking-[-0.01em] text-beige-50 story-wide:mt-2.5 story-wide:text-[1.5rem] story-short:mt-1.5 story-short:text-[1.125rem]">
               <Emphasis text={chapter.title} />
             </p>
             <p className="mt-1.5 text-[0.84rem] leading-relaxed text-(--muted) story-wide:mt-2 story-wide:text-[0.92rem] story-short:mt-1 story-short:text-[0.8rem]">{chapter.body}</p>

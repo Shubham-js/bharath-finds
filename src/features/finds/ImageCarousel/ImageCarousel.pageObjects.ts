@@ -15,7 +15,6 @@ export const imageCarouselPageObjects = {
   // --- lookups ---
   getRegion: () => screen.getByTestId(CAROUSEL_TEST_IDS.root),
   getSlides: () => screen.getAllByTestId(CAROUSEL_TEST_IDS.slide),
-  getCounterText: () => screen.getByTestId(CAROUSEL_TEST_IDS.counter).textContent,
   getPreviousButton: () => screen.getByTestId(CAROUSEL_TEST_IDS.previous),
   getNextButton: () => screen.getByTestId(CAROUSEL_TEST_IDS.next),
   getCurrentDotIndex: () =>

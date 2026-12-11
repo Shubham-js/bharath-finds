@@ -1,4 +1,3 @@
-import { clsx } from "clsx";
 import type { ElementType, ReactNode } from "react";
 
 import { Emphasis } from "@/components/ui/Emphasis/Emphasis";
@@ -20,7 +19,7 @@ type Props = {
  */
 export function LineReveal({ lines, as: Tag = "h1", className, delay = 0, children }: Props) {
   return (
-    <Tag className={clsx("font-serif", className)}>
+    <Tag className={className}>
       {lines.map((line, index) => (
         <span
           key={line}

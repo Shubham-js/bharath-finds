@@ -15,16 +15,14 @@ export function DocumentsBand() {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_80%_at_100%_0%,var(--color-maroon-600)_0%,transparent_70%)]"
       />
-      <Reveal className="shell grid gap-10 py-[clamp(5rem,10vw,8rem)] lg:grid-cols-12 lg:items-end">
-        <h2 className="font-serif text-display-lg lg:col-span-7">
+      <Reveal className="shell flex flex-col items-start gap-6 py-section">
+        <h2 className="max-w-[26ch] text-h2">
           <Emphasis text={documents.title} />
         </h2>
-        <div className="flex flex-col items-start gap-8 lg:col-span-4 lg:col-start-9">
-          <p className="text-lead text-(--muted)">{documents.body}</p>
-          <ButtonLink href={enquireAboutTopic(ENQUIRE_TOPICS.documents)} variant="light">
-            {documents.ctaLabel}
-          </ButtonLink>
-        </div>
+        <p className="max-w-[46ch] text-lead text-(--muted)">{documents.body}</p>
+        <ButtonLink href={enquireAboutTopic(ENQUIRE_TOPICS.documents)} variant="light" className="mt-2">
+          {documents.ctaLabel}
+        </ButtonLink>
       </Reveal>
     </section>
   );

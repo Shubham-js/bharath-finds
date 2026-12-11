@@ -35,7 +35,7 @@ function SuccessPanel({ onReset }: { onReset: () => void }) {
       <span className="grid size-14 place-items-center rounded-full bg-maroon-700 text-beige-100">
         <Check className="size-6" />
       </span>
-      <h2 ref={headingRef} tabIndex={-1} className="font-serif text-display-md outline-none">
+      <h2 ref={headingRef} tabIndex={-1} className="text-h2 outline-none">
         <Emphasis text={COPY.successTitle} />
       </h2>
       <p className="max-w-[44ch] text-lead text-(--muted)">{COPY.successBody}</p>

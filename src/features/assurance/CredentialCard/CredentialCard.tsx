@@ -13,7 +13,7 @@ export function CredentialCard({ credential }: Props) {
       <div className="flex h-full flex-col gap-8 rounded-[1.1rem] border border-(--line) p-6 sm:p-8">
         <div className="flex items-start justify-between gap-6">
           <div>
-            <h3 className="font-serif text-[clamp(1.75rem,2.6vw,2.4rem)] leading-none">{credential.abbr}</h3>
+            <h3 className="text-h3 leading-none">{credential.abbr}</h3>
             <p className="mt-3 max-w-[28ch] text-sm leading-snug text-(--muted)">{credential.fullName}</p>
           </div>
           <span className="relative grid size-16 flex-none place-items-center rounded-full text-maroon-500 [&_svg]:size-6">

@@ -21,7 +21,7 @@ export default function AboutPage() {
         <WhyWeExist />
         <Principles />
         {/*
-          "03 · In practice" (From the field to the crate) is hidden for now. To bring it back, uncomment this
+          "In practice" (From the field to the crate) is hidden for now. To bring it back, uncomment this
           and the import above.
           <Gallery />
         */}

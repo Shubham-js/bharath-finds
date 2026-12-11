@@ -39,10 +39,10 @@ export function Manifesto() {
 
   return (
     <section className="surface-light bg-beige-100">
-      <div className="shell py-[clamp(6rem,13vw,11rem)]">
-        <Eyebrow index={1}>{HOME_MANIFESTO.eyebrow}</Eyebrow>
+      <div className="shell py-section">
+        <Eyebrow>{HOME_MANIFESTO.eyebrow}</Eyebrow>
 
-        <p ref={paragraphRef} className="mt-10 max-w-[26ch] font-serif text-display-lg font-light">
+        <p ref={paragraphRef} className="mt-8 max-w-[30ch] text-h2 font-normal">
           {WORDS.map((word, index) => (
             <span key={index}>
               <FadingToken progress={scrollYProgress} range={getTokenRange(index, WORDS.length)}>
@@ -52,12 +52,9 @@ export function Manifesto() {
           ))}
         </p>
 
-        <Reveal className="mt-16 grid gap-8 border-t border-(--line) pt-8 md:grid-cols-12">
-          <p className="max-w-[42ch] text-lead text-(--muted) md:col-span-6 md:col-start-7">{HOME_MANIFESTO.aside}</p>
-          <TransitionLink
-            href={HOME_MANIFESTO.cta.href}
-            className="group inline-flex items-center gap-3 self-start font-semibold md:col-span-4 md:col-start-1 md:row-start-1"
-          >
+        <Reveal className="mt-16 flex flex-col items-start gap-8 border-t border-(--line) pt-8">
+          <p className="max-w-[42ch] text-lead text-(--muted)">{HOME_MANIFESTO.aside}</p>
+          <TransitionLink href={HOME_MANIFESTO.cta.href} className="group inline-flex items-center gap-3 font-semibold">
             <span className="link-u">{HOME_MANIFESTO.cta.label}</span>
             <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
           </TransitionLink>

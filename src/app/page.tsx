@@ -25,8 +25,8 @@ export default function HomePage() {
         <Pillars />
         <FeaturedFind />
         {/*
-          "04 · From pond to port" (Every find has an origin) is hidden for now. To bring it back, uncomment this
-          and the import above, and set AssurancePreview's section number back to 5.
+          "From pond to port" (Every find has an origin) is hidden for now. To bring it back, uncomment this
+          and the import above.
           <JourneyRail />
         */}
         <AssurancePreview />

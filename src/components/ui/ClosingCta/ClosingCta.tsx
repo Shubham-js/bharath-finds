@@ -21,25 +21,27 @@ export function ClosingCta() {
         className="pointer-events-none absolute top-1/2 -right-[12vw] -z-10 size-[min(70vw,56rem)] -translate-y-1/2 -rotate-6 text-beige-100/[0.045]"
       />
 
-      <div className="shell grid gap-12 py-[clamp(6rem,13vw,11rem)] lg:grid-cols-12 lg:items-end">
-        <Reveal className="lg:col-span-8">
+      <div className="shell py-section">
+        <Reveal>
           <Eyebrow>{CLOSING_CTA.eyebrow}</Eyebrow>
-          <h2 className="mt-8 max-w-[13ch] font-serif text-display-xl">
+          <h2 className="mt-6 max-w-[20ch] text-h2">
             <Emphasis text={CLOSING_CTA.title} />
           </h2>
         </Reveal>
 
-        <Reveal className="flex flex-col items-start gap-8 lg:col-span-4" delay={0.15}>
-          <p className="text-lead text-(--muted)">{CLOSING_CTA.body}</p>
-          <ButtonLink href={CLOSING_CTA.cta.href} variant="light">
-            {CLOSING_CTA.cta.label}
-          </ButtonLink>
-          <p className="text-sm text-(--muted)">
-            {CLOSING_CTA.emailLabel}{" "}
-            <a href={mailtoHref(SITE.email)} className="link-u text-beige-100">
-              {SITE.email}
-            </a>
-          </p>
+        <Reveal className="mt-6" delay={0.15}>
+          <p className="max-w-[46ch] text-lead text-(--muted)">{CLOSING_CTA.body}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <ButtonLink href={CLOSING_CTA.cta.href} variant="light">
+              {CLOSING_CTA.cta.label}
+            </ButtonLink>
+            <p className="text-sm text-(--muted)">
+              {CLOSING_CTA.emailLabel}{" "}
+              <a href={mailtoHref(SITE.email)} className="link-u text-beige-100">
+                {SITE.email}
+              </a>
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

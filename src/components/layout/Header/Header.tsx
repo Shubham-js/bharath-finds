@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
 
 import { Logo } from "@/components/brand/Logo/Logo";
+import { ButtonLink } from "@/components/ui/Button/Button";
 import { TransitionLink } from "@/components/ui/TransitionLink/TransitionLink";
 import { ROUTES } from "@/constants/routes";
 import { ENQUIRE_NAV, PRIMARY_NAV } from "@/content/site";
@@ -21,9 +22,10 @@ export function Header() {
   const { isAtTop, isHidden } = useHeaderScroll(isMenuOpen);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  const tone = getHeaderTone({ pathname, isAtTop, isMenuOpen });
+  const tone = getHeaderTone({ isMenuOpen });
   const isTransparent = isHeaderTransparent({ isAtTop, isMenuOpen });
   const isOnDark = tone === "onDark";
+  const enquireCurrent = isActivePath(pathname, ENQUIRE_NAV.href) ? "page" : undefined;
 
   const dismissMenu = useCallback(() => {
     setIsMenuOpen(false);
@@ -74,19 +76,28 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <TransitionLink
+          {/* Phones: a compact enquire button beside the menu, so it's one tap away. The open menu lists it instead. */}
+          {isMenuOpen ? null : (
+            <ButtonLink
+              href={ENQUIRE_NAV.href}
+              icon={false}
+              data-test={HEADER_TEST_IDS.mobileEnquireLink}
+              aria-current={enquireCurrent}
+              className="btn-sm btn-accent btn-shine max-[359px]:hidden lg:hidden"
+            >
+              {ENQUIRE_NAV.label}
+            </ButtonLink>
+          )}
+          <ButtonLink
             href={ENQUIRE_NAV.href}
+            variant={isOnDark ? "light" : "primary"}
+            icon={false}
             data-test={HEADER_TEST_IDS.enquireLink}
-            aria-current={isActivePath(pathname, ENQUIRE_NAV.href) ? "page" : undefined}
-            className={clsx(
-              "hidden h-11 items-center rounded-full px-6 text-sm font-semibold transition-colors duration-500 ease-out-expo lg:inline-flex",
-              isOnDark
-                ? "bg-beige-100 text-maroon-800 hover:bg-brass"
-                : "bg-maroon-700 text-beige-100 hover:bg-maroon-900",
-            )}
+            aria-current={enquireCurrent}
+            className="btn-sm btn-accent btn-shine hidden lg:inline-flex"
           >
             {ENQUIRE_NAV.label}
-          </TransitionLink>
+          </ButtonLink>
 
           <button
             ref={menuButtonRef}

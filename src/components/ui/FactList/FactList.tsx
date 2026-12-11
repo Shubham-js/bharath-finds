@@ -20,7 +20,7 @@ export function FactList({ items, columns = 3, className }: Props) {
       {items.map((item) => (
         <div key={item.label}>
           <dt className="eyebrow text-(--muted)">{item.label}</dt>
-          <dd className="mt-2 font-serif text-lg leading-snug font-light sm:text-xl">{item.value}</dd>
+          <dd className="mt-2 leading-snug font-medium">{item.value}</dd>
         </div>
       ))}
     </dl>

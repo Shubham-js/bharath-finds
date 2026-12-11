@@ -5,7 +5,6 @@ export const CAROUSEL_TEST_IDS = {
   previous: "image-carousel-previous",
   next: "image-carousel-next",
   dot: "image-carousel-dot",
-  counter: "image-carousel-counter",
 } as const;
 
 export const CAROUSEL_COPY = {

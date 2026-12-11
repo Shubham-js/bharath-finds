@@ -14,7 +14,7 @@ describe("ImageCarousel", () => {
     expect(po.getRegion()).toHaveAttribute("aria-label", "Fox Nuts photographs");
     expect(po.getSlides()).toHaveLength(4);
     expect(po.getSlides()[0]).toHaveAttribute("aria-label", "1 of 4");
-    expect(po.getCounterText()).toBe("01 / 04");
+    expect(po.getCurrentDotIndex()).toBe(0);
     expect(po.getPreviousButton()).toBeDisabled();
   });
 
@@ -23,12 +23,11 @@ describe("ImageCarousel", () => {
     po.setTrackWidth(400);
 
     await po.clickNext();
-    expect(po.getCounterText()).toBe("02 / 04");
-    expect(po.getTrackScrollLeft()).toBe(400);
     expect(po.getCurrentDotIndex()).toBe(1);
+    expect(po.getTrackScrollLeft()).toBe(400);
 
     await po.clickPrevious();
-    expect(po.getCounterText()).toBe("01 / 04");
+    expect(po.getCurrentDotIndex()).toBe(0);
   });
 
   it("jumps straight to a photograph from its dot and stops at the last one", async () => {
@@ -36,7 +35,7 @@ describe("ImageCarousel", () => {
 
     await po.clickDot(3);
 
-    expect(po.getCounterText()).toBe("04 / 04");
+    expect(po.getCurrentDotIndex()).toBe(3);
     expect(po.getNextButton()).toBeDisabled();
   });
 
@@ -44,13 +43,13 @@ describe("ImageCarousel", () => {
     po.renderCarousel(IMAGES);
 
     await po.pressKeyOnTrack("ArrowRight");
-    expect(po.getCounterText()).toBe("02 / 04");
+    expect(po.getCurrentDotIndex()).toBe(1);
 
     await po.pressKeyOnTrack("ArrowLeft");
-    expect(po.getCounterText()).toBe("01 / 04");
+    expect(po.getCurrentDotIndex()).toBe(0);
 
     await po.pressKeyOnTrack("Enter");
-    expect(po.getCounterText()).toBe("01 / 04");
+    expect(po.getCurrentDotIndex()).toBe(0);
   });
 
   it("follows the track when it is swiped", async () => {
@@ -59,7 +58,7 @@ describe("ImageCarousel", () => {
 
     await po.swipeTo(800);
 
-    expect(po.getCounterText()).toBe("03 / 04");
+    expect(po.getCurrentDotIndex()).toBe(2);
   });
 });
 

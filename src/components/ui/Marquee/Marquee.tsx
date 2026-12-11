@@ -36,7 +36,7 @@ export function Marquee({ phrases, id, className }: Props) {
                 key={`${copy}-${index}`}
                 className={clsx(
                   // The gap between phrases is trailing padding on each one, so both copies measure the same.
-                  "pe-[3em] font-serif text-[clamp(0.8125rem,1.35vw,1.375rem)] leading-none font-light whitespace-nowrap",
+                  "pe-[3em] text-[clamp(0.8125rem,1.35vw,1.375rem)] leading-none whitespace-nowrap",
                   index % 2 === 1 && "italic",
                 )}
               >

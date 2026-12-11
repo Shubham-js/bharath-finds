@@ -10,7 +10,6 @@ Built with Next.js 16 (App Router, Cache Components), React 19, TypeScript (stri
 | `/about`     | Who we are, why we exist, principles (the photo gallery is hidden for now)  |
 | `/finds`     | The product portfolio (filterable once there is more than one category)     |
 | `/assurance` | Registrations we hold (papers and clearance steps are hidden for now)       |
-| `/origins`   | The five-stop journey from pond to port                                     |
 | `/enquire`   | Working enquiry form (emails the team)                                      |
 
 ---
@@ -29,7 +28,7 @@ npm run dev          # http://localhost:3000
 | `npm run dev`           | Development server                                             |
 | `npm run build`         | Production build (fails on type errors)                        |
 | `npm start`             | Serve the production build                                     |
-| `npm run typecheck`     | `tsc --noEmit`                                                 |
+| `npm run typecheck`     | `next typegen` (Next's generated types), then `tsc --noEmit`   |
 | `npm run lint`          | ESLint (Next core-web-vitals + TypeScript + React Compiler rules) |
 | `npm test`              | Unit and component tests (Vitest + Testing Library)            |
 | `npm run test:coverage` | Tests with coverage; **fails below 90%**                       |
@@ -97,8 +96,9 @@ Links elsewhere on the site prefill the form: `/enquire?product=Fox%20Nuts` sets
 All copy and data live in typed modules under `src/content/` — components never hold display strings. Emphasis in headings is written inline with asterisks: `"Every find has an *origin.*"` renders _origin._ in the accent italic.
 
 - **Add a product:** add one object to `FINDS` in `src/content/finds.ts` (photos go in `src/assets/images/`). The Finds page, filters, enquiry form product list and links all follow automatically.
-- **Add a licence number:** fill `reference` for the credential in `src/content/credentials.ts`; until then the site shows "Shared on request".
-- **Page copy:** `src/content/home.ts`, `about.ts`, `pages.ts` (finds, assurance, origins, enquire, 404) and `site.ts` (navigation, footer, closing call to action).
+- **Add a licence number:** fill `reference` for the credential in `src/content/credentials.ts`; until then its card shows no reference line.
+- **Show or hide a group of credentials:** `SHOWN_CREDENTIAL_GROUPS` in the same file drives both the Assurance page and the home page's tiles (the "consignment" papers are hidden for now).
+- **Page copy:** `src/content/home.ts`, `about.ts`, `pages.ts` (finds, assurance, enquire, 404) and `site.ts` (navigation, footer, closing call to action).
 - **Metadata:** per-page titles and descriptions in `PAGE_META` (`src/content/pages.ts`).
 
 ---
@@ -141,9 +141,12 @@ src/
 
 ## Design system
 
-- **Palette** — maroon (`maroon-950…400`) and beige (`beige-50…500`), with a gilded beige (`brass`) used sparingly on maroon surfaces and the logo's terracotta kept for the mark itself. Surfaces set their own text, muted, rule and accent colours via `surface-dark` / `surface-light`.
-- **Type** — Fraunces (display, light weight, soft italic for emphasis) and Hanken Grotesk (text), self-hosted through `next/font`.
-- **Motif** — photographs framed in round and pointed (Mughal) arches; a fine print grain over everything.
+- **Palette** — maroon (`maroon-950…400`) and beige (`beige-50…500`), with a gilded beige (`brass`) used sparingly on maroon surfaces and the logo's terracotta for the mark and the Finds cards' accents (origin line, active photo dot, hover states). Surfaces set their own text, muted, rule and accent colours via `surface-dark` / `surface-light`.
+- **Type** — Hanken Grotesk throughout, for headings, text and labels (its italic carries emphasis), self-hosted through `next/font`. Fraunces is kept only for the logo's wordmark (`font-wordmark`).
+- **Type scale** — one size per role, set in `globals.css` and fluid from phone to desktop: `text-display` (home hero, 44–84px), `text-h1` (page titles, 40–72px), `text-h2` (section titles, 30–48px), `text-h3` (card titles, 24–30px), `text-h4` (item titles and short statements, 20–24px), `text-lead` (opening paragraphs, 18–19px); body text is 17px and `text-sm` is small print. `.eyebrow-lg` (14–16px) is the uppercase label that opens a page or a section; `.eyebrow` (13px) is the smaller one on facts, counters and captions. Pick the class by role, not by element, and keep each step below the one above it, so a section's title always leads its own content.
+- **Spacing** — sections take their vertical rhythm from two tokens in `globals.css`: `--spacing-section` (56–88px at each end of a section: `py-section`, `pt-section`, `pb-section`) and `--spacing-stack` (40–64px between a section's intro and its body: `mt-stack`). Tune the whole site there rather than per component.
+- **Alignment** — text aligns left. A section's eyebrow, title, lead and actions stack on one left edge, and a paragraph never sits alone in the right half of the page: a second column is for a picture, a diagram or a grid of cards. Key facts under a page title (`PageHero`'s `aside`) go below the lead, under a rule.
+- **Motif** — photographs framed in round and pointed (Mughal) arches, except the Finds cards' plain hairline frame; a fine print grain over everything.
 - **Motion** — headline reveals are pure CSS so they play before hydration; scroll-linked effects use Motion. All motion honours `prefers-reduced-motion`.
 - **Accessibility** — skip link, landmarks, visible focus rings, ARIA tabs and carousel patterns with keyboard support, a focus-managed mobile menu (Escape to close, background made `inert`), labelled form fields with announced errors.
 - **The home story's layout** — the story lays its copy out side by side (headline over the water, caption card bottom-left) on landscape screens that are desktop-wide *or* phone-short, via the `story-wide` / `story-short` variants in `globals.css`. `STORY_WIDE_QUERY` in `MakhanaStory/constant.ts` frames the illustration to match; a test keeps the two identical. Without JavaScript the story collapses to its opening frame (`noscript:` variant).

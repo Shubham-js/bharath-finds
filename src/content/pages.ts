@@ -18,11 +18,6 @@ export const PAGE_META = {
     description:
       "Registered, licensed, inspected. The export registrations we hold and the papers that travel with every consignment.",
   },
-  origins: {
-    title: "Origins",
-    description:
-      "Every find has an origin. Follow the journey from pond to port: grown, harvested, sorted, packed and shipped.",
-  },
   enquire: {
     title: "Enquire",
     description:
@@ -39,12 +34,6 @@ export const FINDS_PAGE = {
     { label: "Sourcing", value: "Direct from producers" },
     { label: "Not listed?", value: "We source on request" },
   ],
-  request: {
-    eyebrow: "Your next find",
-    title: "Looking for something *else?*",
-    body: "We source on request. Tell us the product, grade and destination market, and we will go and find it — then verify it before anything ships.",
-    cta: { href: ROUTES.enquire, label: "Request a find" } satisfies CallToAction,
-  },
 } as const;
 
 export const ASSURANCE_PAGE = {
@@ -76,26 +65,6 @@ export const ASSURANCE_PAGE = {
     title: "Copies of any certificate, *before you order.*",
     body: "Copies of any certificate, and the documents for a specific shipment, are available before you place an order.",
     ctaLabel: "Request our documents",
-  },
-} as const;
-
-export const ORIGINS_PAGE = {
-  eyebrow: "Origins",
-  titleLines: ["Every find", "has an *origin.*"],
-  lead: "We show you the journey because it is the part most exporters leave out.",
-  narrative: [
-    "Most buyers meet a product at the end: a carton on a pallet, a specification on paper. You rarely see the field it grew in, the hands that picked it, or the room where it was dried.",
-    "We think that is where trust comes from. If you can see where a find begins and every step it takes to reach you, you can judge for yourself whether it was done properly, long before the first order.",
-  ],
-  quote: "Know the journey, and you know the *product.*",
-  journey: {
-    eyebrow: "The journey",
-    title: "Five stops, from *pond to port.*",
-  },
-  current: {
-    eyebrow: "Current origin",
-    titleTemplate: "{name}, from *{region}.*",
-    cta: { href: ROUTES.finds, label: "See the find" } satisfies CallToAction,
   },
 } as const;
 
